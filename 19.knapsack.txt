@@ -1,0 +1,36 @@
+# Fractional Knapsack Problem (Simple Version)
+
+n = int(input("Enter number of parcels: "))
+weights = []
+profits = []
+
+for i in range(n):
+    w = float(input(f"Enter weight of parcel {i+1}: "))
+    p = float(input(f"Enter profit of parcel {i+1}: "))
+    if w > 0:
+        weights.append(w)
+        profits.append(p)
+    else:
+        print("weight cannot be zero")
+        n = n-1
+        
+capacity = float(input("Enter truck capacity: "))
+
+# Calculate profit/weight ratio and sort in descending order
+items = []
+for i in range(n):
+    items.append([profits[i] / weights[i], weights[i], profits[i]])
+items.sort(reverse=True)
+
+total_profit = 0
+for ratio, w, p in items:
+    if capacity == 0:
+        break
+    if w <= capacity:
+        total_profit += p
+        capacity -= w
+    else:
+        total_profit += ratio * capacity
+        capacity = 0
+
+print("\nMaximum Profit:", total_profit)

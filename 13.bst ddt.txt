@@ -1,0 +1,93 @@
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+class BST:
+    def __init__(self):
+        self.root = None
+
+    # Insert node
+    def insert(self, x):
+        newnode = Node(x)
+        if self.root is None:
+            self.root = newnode
+            return
+        ptr = self.root
+        while True:
+            if x < ptr.data:
+                if ptr.left is None:
+                    ptr.left = newnode
+                    return
+                ptr = ptr.left
+            else:
+                if ptr.right is None:
+                    ptr.right = newnode
+                    return
+                ptr = ptr.right
+
+    # Search node
+    def search(self, x):
+        ptr = self.root
+        while ptr:
+            if ptr.data == x:
+                print(f"{x} found.")
+                return True
+            elif x < ptr.data:
+                ptr = ptr.left
+            else:
+                ptr = ptr.right
+        print(f"{x} not found.")
+        return False
+
+    # Depth of tree
+    def depth(self, node):
+        if node is None:
+            return 0
+        return max(self.depth(node.left), self.depth(node.right)) + 1
+
+    # Create a copy of BST
+    def copyBST(self):
+        def copyNode(node):
+            if node is None:
+                return None
+            newnode = Node(node.data)
+            newnode.left = copyNode(node.left)
+            newnode.right = copyNode(node.right)
+            return newnode
+        newTree = BST()
+        newTree.root = copyNode(self.root)
+        return newTree
+
+# --- Main Program ---
+def main():
+    t = BST()
+    while True:
+        print("\n--- BST Operations ---")
+        print("1. Insert")
+        print("2. Search")
+        print("3. Create Copy of BST")
+        print("4. Display Depth of Tree")
+        print("5. Exit")
+        ch = int(input("Enter your choice: "))
+
+        if ch == 1:
+            x = int(input("Enter value to insert: "))
+            t.insert(x)
+        elif ch == 2:
+            x = int(input("Enter value to search: "))
+            t.search(x)
+        elif ch == 3:
+            newTree = t.copyBST()
+            print("BST copied successfully. Depth of copied tree:", newTree.depth(newTree.root))
+        elif ch == 4:
+            print("Depth of tree:", t.depth(t.root))
+        elif ch == 5:
+            print("Exiting...")
+            break
+        else:
+            print("Invalid choice!")
+
+if __name__ == "__main__":
+    main()

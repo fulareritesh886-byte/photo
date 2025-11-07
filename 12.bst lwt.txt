@@ -1,0 +1,72 @@
+class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+class BST:
+    def insert(self, root, key):
+        newnode = Node(key)
+        if root is None:
+            root = newnode
+        current = root
+        while True:
+            if key < current.key:
+                if current.left is None:
+                    current.left = newnode
+                    break
+                current = current.left
+            elif key > current.key:
+                if current.right is None:
+                    current.right = newnode
+                    break
+                current = current.right
+            else:
+                break
+        return root
+
+    def search(self, root, key):
+        while root is not None:
+            if key == root.key:
+                return root
+            elif key < root.key:
+                root = root.left
+            elif key > root.key:
+                root = root.right
+        return None
+
+    def display_leaf_nodes(self, root):
+        if root:
+            if root.left is None and root.right is None:
+                print(root.key , end = " ")
+            self.display_leaf_nodes(root.left)
+            self.display_leaf_nodes(root.right)
+            
+    def level_order(self, root):
+        if root is None:
+            return
+        queue = [root]
+        while queue:
+            node = queue.pop(0)
+            print(node.key, end=" ")
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+
+if __name__ == "__main__":
+    bst = BST()
+    root = None
+    keys = [50, 30, 70, 20, 40, 60, 80]
+
+    for key in keys:
+        root = bst.insert(root, key)
+
+    print("Level-wise Traversal:", end=" ")
+    bst.level_order(root)
+
+    print("\nLeaf Nodes:", end=" ")
+    bst.display_leaf_nodes(root)
+
+    print("\nSearch 60:", "Found" if bst.search(root, 60) else "Not Found")
+    print("Search 90:", "Found" if bst.search(root, 90) else "Not Found")

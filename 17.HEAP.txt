@@ -1,0 +1,87 @@
+class Heap:
+    def __init__(self):
+        self.heap = []  # Max Heap array
+        self.sorted = []  # Sorted elements
+        self.n = -1  # Last index in heap
+
+    # Insert element into Max Heap
+    def insheap(self, item):
+        self.n += 1
+        self.heap.append(0)
+        i = self.n
+        while i > 0:
+            parent = (i - 1) // 2
+            if item <= self.heap[parent]:
+                self.heap[i] = item
+                return
+            self.heap[i] = self.heap[parent]
+            i = parent
+        self.heap[0] = item
+
+    # Delete root (max) from heap
+    def delheap(self):
+        item = self.heap[0]
+        last = self.heap[self.n]
+        self.n -= 1
+        i = 0
+        left = 1
+        right = 2
+
+        while right <= self.n:
+            if last >= self.heap[left] and last >= self.heap[right]:
+                self.heap[i] = last
+                self.heap.pop()
+                return item
+            if self.heap[right] <= self.heap[left]:
+                self.heap[i] = self.heap[left]
+                i = left
+            else:
+                self.heap[i] = self.heap[right]
+                i = right
+            left = 2 * i + 1
+            right = left + 1
+
+        if left == self.n and last < self.heap[left]:
+            self.heap[i] = self.heap[left]
+            i = left
+
+        self.heap[i] = last
+        self.heap.pop()
+        return item
+
+    # Display current heap
+    def display_heap(self):
+        print("\nElements in heap:")
+        for i in range(self.n + 1):
+            print(self.heap[i], end=' ')
+        print()
+
+    # Heap Sort function
+    def heapsort(self):
+        # Insert elements into heap
+        while True:
+            item = int(input("Enter item to insert: "))
+            self.insheap(item)
+            ch = int(input("Insert more? 1=Yes / 0=No: "))
+            if ch == 0:
+                break
+
+        # Display heap before sorting
+        print("\nHeap before sorting:")
+        self.display_heap()
+
+        # Extract elements to get sorted order
+        while self.n != -1:
+            self.sorted.append(self.delheap())
+
+        # Display sorted elements in ascending order
+        print("\nSorted array (ascending):")
+        for i in range(len(self.sorted) - 1, -1, -1):
+            print(self.sorted[i], end=' ')
+        print()
+
+
+# --- Main ---
+if __name__ == "__main__":
+    h = Heap()
+    h.heapsort()

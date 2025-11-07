@@ -1,0 +1,77 @@
+#include <iostream>
+#include <cstring>
+#include <cstdlib> // for malloc(), realloc(), free()
+using namespace std;
+
+struct Student
+{
+    int id;
+    char name[50];
+    float cgpa;
+};
+
+// Function to perform Bubble Sort by Name (Ascending)
+void bubbleSortByName(Student *students, int n)
+{
+    for (int i = 0; i < n - 1; i++)
+    {
+        for (int j = 0; j < n - i - 1; j++)
+        {
+            if (strcmp(students[j].name, students[j + 1].name) > 0)
+            {
+                Student temp = students[j];
+                students[j] = students[j + 1];
+                students[j + 1] = temp;
+            }
+        }
+    }
+    cout << "Students sorted by Name (A–Z).\n";
+}
+
+int main()
+{
+    int n = 0, capacity = 2;
+    Student *students = (Student *)malloc(capacity * sizeof(Student)); // allocate memory dynamically
+
+    int choice;
+    do
+    {
+        cout << "\n1. Add Student\n2. Display Students\n3. Sort by Name (Bubble Sort)\n4. Exit\nChoice: ";
+        cin >> choice;
+
+        if (choice == 1)
+        {
+            if (n == capacity)
+            {
+                capacity *= 2;
+                students = (Student *)realloc(students, capacity * sizeof(Student));
+                if (students == NULL)
+                {
+                    cout << "Memory reallocation failed!\n";
+                    return 1;
+                }
+            }
+
+            cout << "Enter ID, Name, CGPA: ";
+            cin >> students[n].id >> students[n].name >> students[n].cgpa;
+            n++;
+        }
+        else if (choice == 2)
+        {
+            cout << "\nID\tName\tCGPA\n";
+            for (int i = 0; i < n; i++)
+                cout << students[i].id << "\t" << students[i].name << "\t" << students[i].cgpa << endl;
+        }
+        else if (choice == 3)
+        {
+            if (n == 0)
+                cout << "No students to sort!\n";
+            else
+                bubbleSortByName(students, n);
+        }
+
+    } while (choice != 4);
+
+    free(students); // free allocated memory
+    return 0;
+}

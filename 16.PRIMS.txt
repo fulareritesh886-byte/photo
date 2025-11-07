@@ -1,0 +1,64 @@
+class Graph:
+    def __init__(self):
+        self.g = []           # Adjacency matrix
+        self.n = 0            # Number of departments/nodes
+        self.v_array = []     # Visited array (for Prim's)
+        self.dept = []        # Department names
+
+    # Initialize graph and department names
+    def initialize(self):
+        self.n = int(input("\nEnter total departments: "))
+        print("\nEnter department names:")
+        for i in range(self.n):
+            name = input(f"Department {i+1}: ")
+            self.dept.append(name)
+
+        self.g = [[0] * self.n for _ in range(self.n)]
+        for i in range(self.n):
+            for j in range(self.n):
+                if i != j:
+                    self.g[i][j] = int(input(f"Enter distance between {self.dept[i]} and {self.dept[j]}: "))
+
+    # Display adjacency matrix
+    def display(self):
+        print("\nAdjacency Matrix:")
+        print(" \t" + "\t".join(self.dept))
+        for i in range(self.n):
+            print(f"{self.dept[i]}\t" + "\t".join(str(self.g[i][j]) for j in range(self.n)))
+
+    # Prim's Minimum Spanning Tree
+    def prims(self):
+        print("\nPrim's MST -> EDGE: Weight")
+        cost = 0
+        self.v_array = [False] * self.n
+        self.v_array[0] = True  # Start from first department
+        n_edges = 0
+
+        while n_edges < self.n - 1:
+            minimum = HIGH
+            r = c = 0
+            for i in range(self.n):
+                if self.v_array[i]:
+                    for j in range(self.n):
+                        if not self.v_array[j] and self.g[i][j] != 0 and self.g[i][j] < minimum:
+                            minimum = self.g[i][j]
+                            r, c = i, j
+            print(f"{self.dept[r]} - {self.dept[c]} : {self.g[r][c]}")
+            cost += self.g[r][c]
+            self.v_array[c] = True
+            n_edges += 1
+
+        print("\nCost of minimum spanning tree using Prim's:", cost)
+
+
+# --- Main ---
+def main():
+    g = Graph()
+    g.initialize()
+    g.display()
+    print("\nFinding Minimum Spanning Tree using Prim's Algorithm...")
+    g.prims()
+
+if __name__ == "__main__":
+    main()
+

@@ -1,0 +1,75 @@
+#include <iostream>
+#include <cstring>
+#include <cstdlib> // for malloc(), realloc(), free()
+using namespace std;
+
+struct Student
+{
+    int id;
+    char name[50];
+    float cgpa;
+};
+
+// Function to perform Linear Search by ID
+void linearSearch(Student *students, int n, int searchID)
+{
+    for (int i = 0; i < n; i++)
+    {
+        if (students[i].id == searchID)
+        {
+            cout << "Found: " << students[i].id << " "
+                 << students[i].name << " " << students[i].cgpa << endl;
+            return;
+        }
+    }
+    cout << "Student not found!\n";
+}
+
+int main()
+{
+    int n = 0;            // current number of students
+    int capacity = 2;     // initial capacity
+    Student *students = (Student *)malloc(capacity * sizeof(Student)); // dynamic allocation
+
+    int choice;
+    do
+    {
+        cout << "\n1. Add Student\n2. Display Students\n3. Search by ID\n4. Exit\nChoice: ";
+        cin >> choice;
+
+        if (choice == 1)
+        {
+            if (n == capacity)
+            {
+                capacity *= 2; // double the size
+                students = (Student *)realloc(students, capacity * sizeof(Student));
+                if (students == NULL)
+                {
+                    cout << "Memory reallocation failed!\n";
+                    return 1;
+                }
+            }
+
+            cout << "Enter ID, Name, CGPA: ";
+            cin >> students[n].id >> students[n].name >> students[n].cgpa;
+            n++;
+        }
+        else if (choice == 2)
+        {
+            cout << "\nID\tName\tCGPA\n";
+            for (int i = 0; i < n; i++)
+                cout << students[i].id << "\t" << students[i].name << "\t" << students[i].cgpa << endl;
+        }
+        else if (choice == 3)
+        {
+            int searchID;
+            cout << "Enter ID to search: ";
+            cin >> searchID;
+            linearSearch(students, n, searchID);
+        }
+
+    } while (choice != 4);
+
+    free(students); // release memory
+    return 0;
+}

@@ -1,0 +1,107 @@
+class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+class BST:
+    def insert(self, root, key):
+       new_node = Node(key)
+       if root is None:
+           return new_node 
+
+       current = root
+       while True:
+           if key < current.key:
+               if current.left is None:
+                   current.left = new_node
+                   break
+               current = current.left
+           elif key > current.key:
+               if current.right is None:
+                   current.right = new_node
+                   break
+               current = current.right
+           else:
+               break  # duplicate key
+       return root
+
+    def search(self, root, key):
+        while root is not None:
+            if key == root.key:
+                return root          # key found
+            elif key < root.key:
+                root = root.left     # move left
+            else:
+                root = root.right    # move right
+        return None                   # key not found
+
+    def delete(self, root, key):
+        if root is None:
+            return root
+        if key < root.key:
+            root.left = self.delete(root.left, key)
+        elif key > root.key:
+            root.right = self.delete(root.right, key)
+        else:
+            if root.left is None:
+                return root.right
+            elif root.right is None:
+                return root.left
+            temp = self.minValueNode(root.right)
+            root.key = temp.key
+            root.right = self.delete(root.right, temp.key)
+        return root
+    
+    def minValueNode(self, node):
+        while node.left:
+            node = node.left
+        return node
+
+    def inorder(self, root):
+        if root:
+            self.inorder(root.left)
+            print(root.key, end=" ")
+            self.inorder(root.right)
+
+    def preorder(self, root):
+        if root:
+            print(root.key, end=" ")
+            self.preorder(root.left)
+            self.preorder(root.right)
+
+    def postorder(self, root):
+        if root:
+            self.postorder(root.left)
+            self.postorder(root.right)
+            print(root.key, end=" ")
+
+if __name__ == "__main__":
+    bst = BST()
+    root = None
+    keys = [50, 30, 70, 20, 40, 60, 80]
+    for key in keys:
+        root = bst.insert(root, key)
+
+    print("Inorder:", end=" ")
+    bst.inorder(root)
+    print("\nPreorder:", end=" ")
+    bst.preorder(root)
+    print("\nPostorder:", end=" ")
+    bst.postorder(root)
+
+    print("\n\nSearch 40:", "Found" if bst.search(root, 40) else "Not Found")
+    print("Search 90:", "Found" if bst.search(root, 90) else "Not Found")
+
+    root = bst.delete(root, 20)
+    print("\nInorder after deleting 20:", end=" ")
+    bst.inorder(root)
+
+    root = bst.delete(root, 30)
+    print("\nInorder after deleting 30:", end=" ")
+    bst.inorder(root)
+
+    root = bst.delete(root, 50)
+    print("\nInorder after deleting 50:", end=" ")
+    bst.inorder(root)
+    print()
